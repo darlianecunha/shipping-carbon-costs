@@ -12,11 +12,6 @@ no backend.
 | Total carbon bill at full obligation | **€6.99 bn/yr** |
 | Largest single exposure | MSC Shipmanagement Ltd: €427 m/yr (374 ships) |
 | Concentration | Top 10 companies = 21.5% of the entire bill |
-| **Brazil connection** | 40% of all ETS shipping companies also serve Brazilian ports; together they carry **€3.76 bn/yr**, 54% of the total |
-
-The Brazil cross uses the vessels observed at Itaguaí, Itaqui and Paranaguá (2019-2025) in the
-[Brazil Vessel Call Intelligence](https://brazil-vessel-call-intelligence.vercel.app/) dataset
-(DOI: [10.5281/zenodo.21144510](https://doi.org/10.5281/zenodo.21144510)).
 
 ## Files
 

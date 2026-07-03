@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Who Pays for Shipping's Carbon? — EU ETS cost ranking by company</title>
-<meta name="description" content="Ranking of 3,303 shipping companies by EU ETS carbon-cost exposure, from verified EU MRV 2024 data. €7bn at stake; more than half travels on companies that also serve Brazilian ports.">
+<meta name="description" content="Ranking of 3,303 shipping companies by EU ETS carbon-cost exposure, from verified EU MRV 2024 data. €7bn a year at stake, ranked from 12,610 ships.">
 <meta property="og:title" content="Who Pays for Shipping's Carbon?">
 <meta property="og:description" content="EU ETS exposure ranked by shipping company, from verified 2024 data. MSC's management arm alone: €427m a year at full obligation.">
 <meta property="og:type" content="website">
@@ -55,8 +55,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
     <h1>Who pays for shipping's carbon?</h1>
     <p class="lead">Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions
     Trading System. This page ranks the shipping companies behind those ships by carbon-cost
-    exposure, built from verified emissions of 12,610 vessels, and shows how much of Europe's
-    shipping carbon bill travels on the fleet that also serves Brazilian ports.</p>
+    exposure, built from verified emissions of 12,610 vessels.</p>
   </div>
 </header>
 
@@ -75,24 +74,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 
   <div class="box">
     <h3>Top 20 companies by EU ETS carbon cost</h3>
-    <p class="hint" id="chart-hint">Annual cost at full surrender obligation and current allowance price. Teal bars: companies with ships also calling at Brazilian ports.</p>
+    <p class="hint" id="chart-hint">Annual cost at full surrender obligation and current allowance price.</p>
     <div class="cwrap"><canvas id="c-rank"></canvas></div>
   </div>
 
-  <h2 class="section">The Brazil connection</h2>
-  <div class="stat-row">
-    <div class="chip"><div class="n" id="b-co">–</div><div class="l">Companies also serving Brazil</div></div>
-    <div class="chip"><div class="n" id="b-pct">–</div><div class="l">Share of all ETS companies</div></div>
-    <div class="chip"><div class="n" id="b-cost">–</div><div class="l">Their combined ETS exposure</div></div>
-  </div>
-  <div class="note" id="brazil-note"></div>
-
   <h2 class="section">Full ranking</h2>
-  <p class="sub">Top 25 companies (DoC holders) by ETS-scoped CO₂ in 2024. "Brazil" = vessels of the company observed at Itaguaí, Itaqui or Paranaguá (2019-2025).</p>
+  <p class="sub">Top 25 companies (DoC holders) by ETS-scoped CO₂ in 2024. </p>
   <div class="box">
     <table class="data">
       <thead><tr><th>#</th><th>Company</th><th>Main ship type</th><th class="num">Ships</th>
-      <th class="num">ETS CO₂ (t)</th><th class="num">Cost (€m/yr)</th><th class="num">Ships in Brazil</th></tr></thead>
+      <th class="num">ETS CO₂ (t)</th><th class="num">Cost (€m/yr)</th></tr></thead>
       <tbody id="t-rank"></tbody>
     </table>
   </div>
@@ -106,7 +97,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 <footer>
   <div class="wrap">
     <span>Analysis: <strong>Darliane Ribeiro Cunha, PhD</strong></span>
-    <span>Data: EMSA / THETIS-MRV 2024 · Brazil Vessel Call Intelligence</span>
+    <span>Data: EMSA / THETIS-MRV 2024 · verified emission reports</span>
   </div>
 </footer>
 
@@ -118,29 +109,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
   function fmt(n, d) { return Number(n).toLocaleString("en-GB", { maximumFractionDigits: d || 0 }); }
 
   fetch("data.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (D) {
-    var T = D.totals, B = D.brazil;
+    var T = D.totals;
     el("s-co").textContent = fmt(T.companies);
     el("s-ships").textContent = fmt(T.ships);
     el("s-mt").textContent = fmt(T.ets_mt, 1);
     el("s-cost").textContent = "€" + fmt(T.cost_beur, 2) + " bn/yr";
     el("s-top10").textContent = T.top10_share_pct + "%";
-    el("b-co").textContent = fmt(B.companies);
-    el("b-pct").textContent = B.companies_pct + "%";
-    el("b-cost").textContent = "€" + fmt(B.cost_beur, 2) + " bn/yr";
 
     var n1 = D.top25[0];
     el("headline-note").innerHTML = "<strong>Headline.</strong> " + n1.name +
       " alone faces <strong>€" + fmt(n1.cost_meur) + " million a year</strong> at full obligation (" +
-      fmt(n1.ships) + " ships, " + fmt(n1.br_ships) + " of them calling at Brazilian ports). " +
+      fmt(n1.ships) + " ships). " +
       "The top 10 companies carry " + T.top10_share_pct + "% of the entire maritime ETS bill of €" +
       fmt(T.cost_beur, 2) + " billion.";
-
-    el("brazil-note").innerHTML = "<strong>" + B.companies_pct + "% of all shipping companies " +
-      "under the EU ETS also operate vessels that call at Brazilian ports.</strong> Together they " +
-      "carry €" + fmt(B.cost_beur, 2) + " billion of Europe's shipping carbon bill (" +
-      fmt(B.ets_mt, 1) + " Mt CO₂), " + Math.round(B.cost_beur / T.cost_beur * 100) +
-      "% of the total: European carbon pricing is already embedded in the cost structure of the " +
-      "fleet serving Brazilian trade. " + B.note + ".";
 
     el("method-note").innerHTML = "<strong>Method.</strong> Verified ETS-scoped CO₂ per ship from " +
       "the EU MRV 2024 public dataset (" + D.meta.source + "), grouped by the ship's DoC company " +
@@ -155,22 +136,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
       type: "bar",
       data: { labels: top20.map(function (r) { return r.name.length > 34 ? r.name.slice(0, 32) + "…" : r.name; }),
         datasets: [{ data: top20.map(function (r) { return r.cost_meur; }),
-          backgroundColor: top20.map(function (r) { return r.br_ships > 0 ? "#0fb5ba" : "#0b2239"; }),
+          backgroundColor: "#0fb5ba",
           borderRadius: 4 }] },
       options: { responsive: true, maintainAspectRatio: false, indexAxis: "y",
         plugins: { legend: { display: false },
           tooltip: { callbacks: { label: function (c) {
             var r = top20[c.dataIndex];
-            return "€" + fmt(r.cost_meur) + "m/yr · " + fmt(r.ships) + " ships · " +
-              fmt(r.br_ships) + " in Brazil"; } } } },
+            return "€" + fmt(r.cost_meur) + "m/yr · " + fmt(r.ships) + " ships"; } } } },
         scales: { x: { ticks: { callback: function (v) { return "€" + v + "m"; } } } } }
     });
 
     el("t-rank").innerHTML = D.top25.map(function (r) {
       return "<tr><td>" + r.rank + "</td><td class='metric'>" + r.name + "</td><td>" + r.top_type +
         "</td><td class='num'>" + fmt(r.ships) + "</td><td class='num'>" + fmt(r.ets_t) +
-        "</td><td class='num'>" + fmt(r.cost_meur, 1) + "</td><td class='num'>" +
-        (r.br_ships > 0 ? "<span class='br-pill'>" + fmt(r.br_ships) + "</span>" : "0") + "</td></tr>";
+        "</td><td class='num'>" + fmt(r.cost_meur, 1) + "</td></tr>";
     }).join("");
   }).catch(function () {
     document.querySelector("main .wrap").insertAdjacentHTML("afterbegin",
