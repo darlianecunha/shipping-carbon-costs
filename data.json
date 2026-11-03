@@ -1,217 +1,218 @@
 {
   "meta": {
-    "source": "EU MRV 2024 (EMSA/THETIS-MRV), full emission reports; companies = DoC holders (ISM managers) as reported",
+    "source": "EU MRV 2025 (EMSA/THETIS-MRV), full emission reports; companies = DoC holders (ISM managers) as reported",
     "eua_price": 80.0,
+    "year": 2025,
     "phase_in": "Surrender obligation: 40% for 2024, 70% for 2025, 100% from 2026. Costs shown at full (100%) obligation unless stated.",
-    "generated": "2026-07-03"
+    "generated": "2026-11-03"
   },
   "totals": {
-    "companies": 3303,
-    "ships": 12610,
-    "ets_mt": 87.34,
-    "cost_beur": 6.99,
-    "top10_share_pct": 21.5
+    "companies": 3495,
+    "ships": 13877,
+    "ets_mt": 87.28,
+    "cost_beur": 6.98,
+    "top10_share_pct": 21.3
   },
   "top25": [
     {
       "rank": 1,
-      "name": "MSC Shipmanagement Ltd",
-      "ships": 374,
-      "ets_t": 5334803.0,
-      "cost_meur": 426.8,
+      "name": "MSC SHIPMANAGEMENT LIMITED",
+      "ships": 435,
+      "ets_t": 5358700.0,
+      "cost_meur": 428.7,
       "top_type": "Container ship"
     },
     {
       "rank": 2,
       "name": "Maersk A/S",
-      "ships": 146,
-      "ets_t": 3179005.0,
-      "cost_meur": 254.3,
+      "ships": 164,
+      "ets_t": 3424552.0,
+      "cost_meur": 274.0,
       "top_type": "Container ship"
     },
     {
       "rank": 3,
       "name": "MEDITERRANEAN SHIPPING CO SRL",
-      "ships": 116,
-      "ets_t": 2038561.0,
-      "cost_meur": 163.1,
+      "ships": 110,
+      "ets_t": 1957721.0,
+      "cost_meur": 156.6,
       "top_type": "Container ship"
     },
     {
       "rank": 4,
       "name": "GRIMALDI EUROMED S.p.A",
-      "ships": 55,
-      "ets_t": 1804709.0,
-      "cost_meur": 144.4,
+      "ships": 60,
+      "ets_t": 1658177.0,
+      "cost_meur": 132.7,
       "top_type": "Ro-ro ship"
     },
     {
       "rank": 5,
-      "name": "CMA SHIPS SAS",
-      "ships": 61,
-      "ets_t": 1397897.0,
-      "cost_meur": 111.8,
+      "name": "Shanghai Ocean Shipping Co.，Ltd.",
+      "ships": 45,
+      "ets_t": 1297656.0,
+      "cost_meur": 103.8,
       "top_type": "Container ship"
     },
     {
       "rank": 6,
-      "name": "Shanghai Ocean Shipping Co.，Ltd.",
-      "ships": 40,
-      "ets_t": 1294165.0,
-      "cost_meur": 103.5,
-      "top_type": "Container ship"
+      "name": "MSC Cruise Management UK Ltd",
+      "ships": 20,
+      "ets_t": 1163366.0,
+      "cost_meur": 93.1,
+      "top_type": "Passenger ship (Cruise Passenger ship)"
     },
     {
       "rank": 7,
-      "name": "MSC Cruise Management UK Ltd",
-      "ships": 20,
-      "ets_t": 1173643.0,
-      "cost_meur": 93.9,
-      "top_type": "Passenger ship"
+      "name": "CMA SHIPS SAS",
+      "ships": 53,
+      "ets_t": 1066172.0,
+      "cost_meur": 85.3,
+      "top_type": "Container ship"
     },
     {
       "rank": 8,
-      "name": "Seaspan Ship Management Ltd.",
-      "ships": 56,
-      "ets_t": 911946.0,
-      "cost_meur": 73.0,
+      "name": "Hapag-Lloyd AG",
+      "ships": 42,
+      "ets_t": 985672.0,
+      "cost_meur": 78.9,
       "top_type": "Container ship"
     },
     {
       "rank": 9,
-      "name": "Costa Crociere S.p.A.",
-      "ships": 19,
-      "ets_t": 897910.0,
-      "cost_meur": 71.8,
-      "top_type": "Passenger ship"
+      "name": "Seaspan Ship Management Ltd.",
+      "ships": 78,
+      "ets_t": 858974.0,
+      "cost_meur": 68.7,
+      "top_type": "Container ship"
     },
     {
       "rank": 10,
-      "name": "DFDS A/S",
-      "ships": 31,
-      "ets_t": 771331.0,
-      "cost_meur": 61.7,
-      "top_type": "Ro-ro ship"
+      "name": "EVERGREEN MARINE CORP. (TAIWAN) LTD",
+      "ships": 34,
+      "ets_t": 832178.0,
+      "cost_meur": 66.6,
+      "top_type": "Container ship"
     },
     {
       "rank": 11,
-      "name": "EVERGREEN MARINE CORP. (TAIWAN) LTD",
-      "ships": 24,
-      "ets_t": 742203.0,
-      "cost_meur": 59.4,
-      "top_type": "Container ship"
+      "name": "Costa Crociere S.p.A.",
+      "ships": 18,
+      "ets_t": 802765.0,
+      "cost_meur": 64.2,
+      "top_type": "Passenger ship (Cruise Passenger ship)"
     },
     {
       "rank": 12,
-      "name": "CMA CGM INTERNATIONAL SHIPPING COMPANY PTE LTD",
-      "ships": 36,
-      "ets_t": 731896.0,
-      "cost_meur": 58.6,
-      "top_type": "Container ship"
+      "name": "Grandi Navi Veloci Spa",
+      "ships": 19,
+      "ets_t": 802481.0,
+      "cost_meur": 64.2,
+      "top_type": "Ro-pax ship"
     },
     {
       "rank": 13,
       "name": "CMA CGM SA",
-      "ships": 71,
-      "ets_t": 722948.0,
-      "cost_meur": 57.8,
+      "ships": 86,
+      "ets_t": 729408.0,
+      "cost_meur": 58.4,
       "top_type": "Container ship"
     },
     {
       "rank": 14,
-      "name": "Anglo-Eastern (Germany) GmbH",
-      "ships": 37,
-      "ets_t": 717327.0,
-      "cost_meur": 57.4,
-      "top_type": "Container ship"
-    },
-    {
-      "rank": 15,
       "name": "Finnlines Plc",
       "ships": 14,
-      "ets_t": 686700.0,
-      "cost_meur": 54.9,
+      "ets_t": 690114.0,
+      "cost_meur": 55.2,
       "top_type": "Ro-ro ship"
     },
     {
-      "rank": 16,
-      "name": "NCL (Bahamas) Ltd.",
-      "ships": 21,
-      "ets_t": 679935.0,
-      "cost_meur": 54.4,
-      "top_type": "Passenger ship"
-    },
-    {
-      "rank": 17,
-      "name": "Grandi Navi Veloci Spa",
-      "ships": 18,
-      "ets_t": 654463.0,
-      "cost_meur": 52.4,
-      "top_type": "Ro-pax ship"
-    },
-    {
-      "rank": 18,
+      "rank": 15,
       "name": "Orient Overseas Container Line Ltd",
-      "ships": 25,
-      "ets_t": 565887.0,
-      "cost_meur": 45.3,
+      "ships": 28,
+      "ets_t": 671803.0,
+      "cost_meur": 53.7,
       "top_type": "Container ship"
     },
     {
-      "rank": 19,
-      "name": "Spliethoffs Bevrachtingskantoor B.V.",
-      "ships": 61,
-      "ets_t": 561081.0,
-      "cost_meur": 44.9,
-      "top_type": "General cargo ship"
+      "rank": 16,
+      "name": "DFDS A/S",
+      "ships": 31,
+      "ets_t": 661599.0,
+      "cost_meur": 52.9,
+      "top_type": "Ro-ro ship"
     },
     {
-      "rank": 20,
+      "rank": 17,
       "name": "Zodiac Maritime Ltd",
-      "ships": 66,
-      "ets_t": 551379.0,
-      "cost_meur": 44.1,
+      "ships": 71,
+      "ets_t": 648559.0,
+      "cost_meur": 51.9,
       "top_type": "Oil tanker"
     },
     {
-      "rank": 21,
+      "rank": 18,
+      "name": "NCL (Bahamas) Ltd.",
+      "ships": 22,
+      "ets_t": 606326.0,
+      "cost_meur": 48.5,
+      "top_type": "Passenger ship (Cruise Passenger ship)"
+    },
+    {
+      "rank": 19,
       "name": "Seapeak Maritime Limited",
-      "ships": 31,
-      "ets_t": 541030.0,
-      "cost_meur": 43.3,
+      "ships": 35,
+      "ets_t": 599136.0,
+      "cost_meur": 47.9,
       "top_type": "LNG carrier"
+    },
+    {
+      "rank": 20,
+      "name": "CMA CGM INTERNATIONAL SHIPPING COMPANY PTE LTD",
+      "ships": 37,
+      "ets_t": 556278.0,
+      "cost_meur": 44.5,
+      "top_type": "Container ship"
+    },
+    {
+      "rank": 21,
+      "name": "Spliethoffs Bevrachtingskantoor B.V.",
+      "ships": 63,
+      "ets_t": 541857.0,
+      "cost_meur": 43.3,
+      "top_type": "General cargo ship"
     },
     {
       "rank": 22,
       "name": "TECHNOMAR SHIPPING INC-LIB",
-      "ships": 43,
-      "ets_t": 531640.0,
-      "cost_meur": 42.5,
+      "ships": 49,
+      "ets_t": 541362.0,
+      "cost_meur": 43.3,
       "top_type": "Container ship"
     },
     {
       "rank": 23,
-      "name": "HL Crewmanagement GmbH",
-      "ships": 23,
-      "ets_t": 513576.0,
-      "cost_meur": 41.1,
-      "top_type": "Container ship"
+      "name": "Carnival Plc",
+      "ships": 10,
+      "ets_t": 467034.0,
+      "cost_meur": 37.4,
+      "top_type": "Passenger ship (Cruise Passenger ship)"
     },
     {
       "rank": 24,
-      "name": "Hapag-Lloyd AG",
-      "ships": 28,
-      "ets_t": 508092.0,
-      "cost_meur": 40.6,
-      "top_type": "Container ship"
+      "name": "Forship SpA",
+      "ships": 11,
+      "ets_t": 396593.0,
+      "cost_meur": 31.7,
+      "top_type": "Ro-pax ship"
     },
     {
       "rank": 25,
-      "name": "Carnival Plc",
-      "ships": 10,
-      "ets_t": 478648.0,
-      "cost_meur": 38.3,
-      "top_type": "Passenger ship"
+      "name": "Anglo-Eastern (Germany) GmbH",
+      "ships": 24,
+      "ets_t": 378458.0,
+      "cost_meur": 30.3,
+      "top_type": "Container ship"
     }
   ]
 }
