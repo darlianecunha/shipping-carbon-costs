@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software or its data, please cite it as below."
 type: software
-title: "Who pays for shipping's carbon? 3,303 shipping companies ranked by EU ETS carbon-cost exposure (EU MRV 2024)"
+title: "Who pays for shipping's carbon? 3,495 shipping companies ranked by EU ETS carbon-cost exposure (EU MRV 2025)"
 authors:
   - family-names: "Cunha"
     given-names: "Darliane Ribeiro"
     orcid: "https://orcid.org/0000-0003-2548-1237"
     affiliation: "Federal University of Maranhão (UFMA)"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-07-03"
 url: "https://shipping-carbon-costs.vercel.app/"
 repository-code: "https://github.com/darlianecunha/shipping-carbon-costs"

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Who Pays for Shipping's Carbon? — EU ETS cost ranking by company</title>
-<meta name="description" content="Ranking of 3,303 shipping companies by EU ETS carbon-cost exposure, from verified EU MRV 2024 data. €7bn a year at stake, ranked from 12,610 ships.">
+<title>Who Pays for Shipping's Carbon? EU ETS cost ranking by company</title>
+<meta name="description" content="Ranking of 3,495 shipping companies by EU ETS carbon-cost exposure, from verified EU MRV 2025 data. €7bn a year at stake, ranked from 13,877 ships.">
 <meta property="og:title" content="Who Pays for Shipping's Carbon?">
-<meta property="og:description" content="EU ETS exposure ranked by shipping company, from verified 2024 data. MSC's management arm alone: €427m a year at full obligation.">
+<meta property="og:description" content="EU ETS exposure ranked by shipping company, from verified 2025 data. MSC's management arm alone: €429m a year at full obligation.">
 <meta property="og:type" content="website">
 <style>
 :root{--navy:#0b2239;--navy2:#12304d;--teal:#0fb5ba;--teald:#0a8f93;--ink:#1c2b36;--muted:#5b6b78;
@@ -51,11 +51,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 <body>
 <header>
   <div class="wrap">
-    <p class="eyebrow">EU ETS · Maritime · Verified EU MRV 2024 data</p>
+    <p class="eyebrow">EU ETS · Maritime · Verified EU MRV 2025 data</p>
     <h1>Who pays for shipping's carbon?</h1>
     <p class="lead">Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions
     Trading System. This page ranks the shipping companies behind those ships by carbon-cost
-    exposure, built from verified emissions of 12,610 vessels.</p>
+    exposure, built from verified emissions of 13,877 vessels.</p>
   </div>
 </header>
 
@@ -65,7 +65,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
   <div class="stat-row">
     <div class="chip"><div class="n" id="s-co">–</div><div class="l">Shipping companies</div></div>
     <div class="chip"><div class="n" id="s-ships">–</div><div class="l">Ships with ETS emissions</div></div>
-    <div class="chip"><div class="n" id="s-mt">–</div><div class="l">ETS-scoped CO₂ (Mt, 2024)</div></div>
+    <div class="chip"><div class="n" id="s-mt">–</div><div class="l">ETS-scoped CO₂ (Mt, 2025)</div></div>
     <div class="chip"><div class="n" id="s-cost">–</div><div class="l">Cost at full obligation</div></div>
     <div class="chip"><div class="n" id="s-top10">–</div><div class="l">Share of top 10 companies</div></div>
   </div>
@@ -79,13 +79,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
   </div>
 
   <h2 class="section">Full ranking</h2>
-  <p class="sub">Top 25 companies (DoC holders) by ETS-scoped CO₂ in 2024. </p>
+  <p class="sub">Top 25 companies (DoC holders) by ETS-scoped CO₂ in 2025. </p>
   <div class="box">
-    <table class="data">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="data">
       <thead><tr><th>#</th><th>Company</th><th>Main ship type</th><th class="num">Ships</th>
       <th class="num">ETS CO₂ (t)</th><th class="num">Cost (€m/yr)</th></tr></thead>
       <tbody id="t-rank"></tbody>
-    </table>
+    </table></div>
   </div>
 
   <h2 class="section">Method &amp; caveats</h2>
@@ -97,7 +97,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 <footer>
   <div class="wrap">
     <span>Analysis: <strong>Darliane Ribeiro Cunha, PhD</strong></span>
-    <span>Data: EMSA / THETIS-MRV 2024 · verified emission reports</span>
+    <span>Data: EMSA / THETIS-MRV 2025 · verified emission reports</span>
   </div>
 </footer>
 
@@ -124,7 +124,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
       fmt(T.cost_beur, 2) + " billion.";
 
     el("method-note").innerHTML = "<strong>Method.</strong> Verified ETS-scoped CO₂ per ship from " +
-      "the EU MRV 2024 public dataset (" + D.meta.source + "), grouped by the ship's DoC company " +
+      "the EU MRV 2025 public dataset (" + D.meta.source + "), grouped by the ship's DoC company " +
       "and priced at €" + D.meta.eua_price + "/EUA (reference, Jul 2026). " + D.meta.phase_in +
       " <strong>Caveat:</strong> the DoC holder is the ISM manager, so large groups can appear " +
       "split across subsidiaries (e.g. several CMA CGM entities rank separately); this ranking " +

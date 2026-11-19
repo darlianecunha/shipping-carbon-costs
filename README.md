@@ -1,6 +1,6 @@
 # Who Pays for Shipping's Carbon?
 
-**3,303 shipping companies ranked by EU ETS carbon-cost exposure, from the verified emissions of 12,610 vessels (EU MRV 2024)**
+**3,495 shipping companies ranked by EU ETS carbon-cost exposure, from the verified emissions of 13,877 vessels (EU MRV 2025)**
 
 [![Live site](https://img.shields.io/badge/Live-shipping--carbon--costs.vercel.app-2ea44f)](https://shipping-carbon-costs.vercel.app/)
 [![Licence: CC BY 4.0](https://img.shields.io/badge/Licence-CC%20BY%204.0-lightgrey.svg)](LICENSE)
@@ -12,14 +12,14 @@
 
 ## What this is
 
-Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions Trading System. This project takes the public EMSA file for reporting year 2024, keeps only full emission reports, sums the ETS-scoped CO₂ of each Document-of-Compliance holder, and prices it at €80 per allowance. One HTML file, one JSON file, no backend.
+Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions Trading System. This project takes the public EMSA file for reporting year 2025, keeps only full emission reports, sums the ETS-scoped CO₂ of each Document-of-Compliance holder, and prices it at €80 per allowance. One HTML file, one JSON file, no backend.
 
-| Indicator (2024 verified data, full obligation, €80/EUA) | Value |
+| Indicator (2025 verified data, full obligation, €80/EUA) | Value |
 |---|---|
 | Total maritime ETS-scoped CO₂ | 87.3 Mt |
-| Total carbon bill at full obligation | **€6.99 bn per year** |
-| Largest single exposure | MSC Shipmanagement Ltd: €427 m per year (374 ships) |
-| Concentration | Top 10 companies = 21.5% of the entire bill |
+| Total carbon bill at full obligation | **€6.98 bn per year** |
+| Largest single exposure | MSC Shipmanagement Ltd: €429 m per year (435 ships) |
+| Concentration | Top 10 companies = 21.3% of the entire bill |
 
 ## Gallery
 
@@ -31,7 +31,7 @@ Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions
 
 ## Reproducing
 
-1. Download the *Publication of information* file for the 2024 reporting period from [EMSA / THETIS-MRV](https://mrv.emsa.europa.eu/) (free).
+1. Download the *Publication of information* file for the 2025 reporting period from [EMSA / THETIS-MRV](https://mrv.emsa.europa.eu/) (free).
 2. Adjust the paths and the allowance price at the top of `build_data.py`, then:
 
 ```bash
@@ -65,12 +65,12 @@ python3 -m http.server         # preview at http://localhost:8000
 
 Metadata in [`CITATION.cff`](CITATION.cff).
 
-> Cunha, D. R. (2026). *Who pays for shipping's carbon? 3,303 shipping companies ranked by EU ETS carbon-cost exposure (EU MRV 2024)* [Software and dataset]. GitHub. https://github.com/darlianecunha/shipping-carbon-costs
+> Cunha, D. R. (2026). *Who pays for shipping's carbon? 3,495 shipping companies ranked by EU ETS carbon-cost exposure (EU MRV 2025)* [Software and dataset]. GitHub. https://github.com/darlianecunha/shipping-carbon-costs
 
 ```bibtex
 @software{cunha2026carboncosts,
   author = {Cunha, Darliane Ribeiro},
-  title  = {Who pays for shipping's carbon? 3,303 shipping companies ranked by EU ETS carbon-cost exposure (EU MRV 2024)},
+  title  = {Who pays for shipping's carbon? 3,495 shipping companies ranked by EU ETS carbon-cost exposure (EU MRV 2025)},
   year   = {2026},
   url    = {https://github.com/darlianecunha/shipping-carbon-costs}
 }

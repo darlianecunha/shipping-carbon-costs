@@ -3,7 +3,7 @@
 """
 build_data.py
 Ranking of shipping companies by EU ETS carbon-cost exposure, built from the
-EU MRV 2024 public dataset (EMSA/THETIS-MRV), which reports each ship's
+EU MRV 2025 public dataset (EMSA/THETIS-MRV), which reports each ship's
 ETS-scoped CO2 and its DoC company (ISM manager).
 
 """
@@ -17,7 +17,7 @@ EUA_PRICE = 80.0   # EUR/t, reference Jul/2026 (spot ~79.6)
 HERE = Path(__file__).resolve().parent
 MRV_XLSX = next((HERE.parent / "Brazil_Vessel_Call_Intelligence" / "europe").glob("*MRV*"))
 
-df = pd.read_excel(MRV_XLSX, sheet_name="2024 Full ERs", skiprows=2)
+df = pd.read_excel(MRV_XLSX, sheet_name="2025 Full ERs", skiprows=2)
 df.columns = [str(c) for c in df.columns]
 ets_col = [c for c in df.columns if "2003/87/EC" in c and c.startswith("CO2")][0]
 
@@ -50,7 +50,7 @@ top25 = [{
 
 payload = {
     "meta": {
-        "source": "EU MRV 2024 (EMSA/THETIS-MRV), full emission reports; "
+        "source": "EU MRV 2025 (EMSA/THETIS-MRV), full emission reports; "
                   "companies = DoC holders (ISM managers) as reported",
         "eua_price": EUA_PRICE,
         "phase_in": "Surrender obligation: 40% for 2024, 70% for 2025, 100% from 2026. "
