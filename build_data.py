@@ -12,7 +12,10 @@ import json
 from pathlib import Path
 import pandas as pd
 
-EUA_PRICE = 80.0   # EUR/t, reference Jul/2026 (spot ~79.6)
+# Reference EU ETS allowance price, EUR/t: EEX primary-market auction clearing
+# price of 3 Dec 2026 (EEX auction report). Update together with the date below.
+EUA_PRICE = 83.92
+EUA_PRICE_DATE = "2026-12-03"
 
 HERE = Path(__file__).resolve().parent
 MRV_XLSX = next((HERE.parent / "Brazil_Vessel_Call_Intelligence" / "europe").glob("*MRV*"))
@@ -53,6 +56,8 @@ payload = {
         "source": "EU MRV 2025 (EMSA/THETIS-MRV), full emission reports; "
                   "companies = DoC holders (ISM managers) as reported",
         "eua_price": EUA_PRICE,
+        "eua_price_date": EUA_PRICE_DATE,
+        "eua_price_source": "EEX EU ETS primary-market auction clearing price, 3 Dec 2026 (EUR/t)",
         "phase_in": "Surrender obligation: 40% for 2024, 70% for 2025, 100% from 2026. "
                     "Costs shown at full (100%) obligation unless stated.",
         "generated": pd.Timestamp.today().strftime("%Y-%m-%d"),

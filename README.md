@@ -12,13 +12,13 @@
 
 ## What this is
 
-Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions Trading System. This project takes the public EMSA file for reporting year 2025, keeps only full emission reports, sums the ETS-scoped CO₂ of each Document-of-Compliance holder, and prices it at €80 per allowance. One HTML file, one JSON file, no backend.
+Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions Trading System. This project takes the public EMSA file for reporting year 2025, keeps only full emission reports, sums the ETS-scoped CO₂ of each Document-of-Compliance holder, and prices it at €83.92 per allowance (EEX auction clearing price, 3 December 2026). One HTML file, one JSON file, no backend.
 
-| Indicator (2025 verified data, full obligation, €80/EUA) | Value |
+| Indicator (2025 verified data, full obligation, €83.92/EUA) | Value |
 |---|---|
 | Total maritime ETS-scoped CO₂ | 87.3 Mt |
-| Total carbon bill at full obligation | **€6.98 bn per year** |
-| Largest single exposure | MSC Shipmanagement Ltd: €429 m per year (435 ships) |
+| Total carbon bill at full obligation | **€7.32 bn per year** |
+| Largest single exposure | MSC Shipmanagement Ltd: €450 m per year (435 ships) |
 | Concentration | Top 10 companies = 21.3% of the entire bill |
 
 ## Gallery
@@ -54,7 +54,7 @@ python3 -m http.server         # preview at http://localhost:8000
 
 - ETS-scoped CO₂ = the MRV field "CO₂ emissions to be reported under Directive 2003/87/EC" (100% of intra-EU voyages and time at berth, 50% of extra-EU voyages), full emission reports only.
 - Companies are **DoC holders (ISM managers)** as legally reported; large groups may appear split across subsidiaries. The ranking reflects reported responsibility, not corporate consolidation.
-- Cost = verified ETS CO₂ × €80/EUA (reference price, July 2026; a parameter in the script). Surrender obligation phase-in: 40% for 2024, 70% for 2025, 100% from 2026. Figures are shown at full obligation unless stated.
+- Cost = verified ETS CO₂ × €83.92/EUA (reference price: EEX auction clearing price of 3 December 2026; a parameter in the script). Surrender obligation phase-in: 40% for 2024, 70% for 2025, 100% from 2026. Figures are shown at full obligation unless stated.
 
 ## Related projects
 
