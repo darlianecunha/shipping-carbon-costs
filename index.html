@@ -6,7 +6,7 @@
 <title>Who Pays for Shipping's Carbon? EU ETS cost ranking by company</title>
 <meta name="description" content="Ranking of 3,495 shipping companies by EU ETS carbon-cost exposure, from verified EU MRV 2025 data. €7bn a year at stake, ranked from 13,877 ships.">
 <meta property="og:title" content="Who Pays for Shipping's Carbon?">
-<meta property="og:description" content="EU ETS exposure ranked by shipping company, from verified 2025 data. MSC's management arm alone: €429m a year at full obligation.">
+<meta property="og:description" content="EU ETS exposure ranked by shipping company, from verified 2025 data. MSC's management arm alone: €450m a year at full obligation.">
 <meta property="og:type" content="website">
 <style>
 :root{--navy:#0b2239;--navy2:#12304d;--teal:#0fb5ba;--teald:#0a8f93;--ink:#1c2b36;--muted:#5b6b78;
@@ -74,7 +74,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 
   <div class="box">
     <h3>Top 20 companies by EU ETS carbon cost</h3>
-    <p class="hint" id="chart-hint">Annual cost at full surrender obligation, valued at a fixed reference price of €80 per EUA (not a live market price).</p>
+    <p class="hint" id="chart-hint">Annual cost at full surrender obligation, valued at a fixed reference price of €83.92 per EUA (EEX auction clearing price, 3 December 2026; not a live market price).</p>
     <div class="cwrap"><canvas id="c-rank"></canvas></div>
   </div>
 
@@ -125,7 +125,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 
     el("method-note").innerHTML = "<strong>Method.</strong> Verified ETS-scoped CO₂ per ship from " +
       "the EU MRV 2025 public dataset (" + D.meta.source + "), grouped by the ship's DoC company " +
-      "and priced at €" + D.meta.eua_price + "/EUA (reference, Jul 2026). " + D.meta.phase_in +
+      "and priced at €" + D.meta.eua_price + "/EUA (EEX auction clearing price, " + (D.meta.eua_price_date || "") + "). " + D.meta.phase_in +
       " <strong>Caveat:</strong> the DoC holder is the ISM manager, so large groups can appear " +
       "split across subsidiaries (e.g. several CMA CGM entities rank separately); this ranking " +
       "reflects responsibility as legally reported, not corporate consolidation. Generated " +
