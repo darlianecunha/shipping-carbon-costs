@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Who Pays for Shipping's Carbon? EU ETS cost ranking by company</title>
-<meta name="description" content="Ranking of 3,495 shipping companies by EU ETS carbon-cost exposure, from verified EU MRV 2025 data. €7bn a year at stake, ranked from 13,877 ships.">
+<meta name="description" content="Ranking of 3,633 shipping companies by EU ETS carbon-cost exposure, from verified EU MRV 2025 data. €7bn a year at stake, ranked from 14,355 ships.">
 <meta property="og:title" content="Who Pays for Shipping's Carbon?">
 <meta property="og:description" content="EU ETS exposure ranked by shipping company, from verified 2025 data. MSC's management arm alone: €450m a year at full obligation.">
 <meta property="og:type" content="website">
@@ -55,7 +55,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
     <h1>Who pays for shipping's carbon?</h1>
     <p class="lead">Since 2024, ships calling at EU ports pay for their CO₂ under the EU Emissions
     Trading System. This page ranks the shipping companies behind those ships by carbon-cost
-    exposure, built from verified emissions of 13,877 vessels.</p>
+    exposure, built from verified emissions of 14,355 vessels.</p>
   </div>
 </header>
 
@@ -120,15 +120,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
     el("headline-note").innerHTML = "<strong>Headline.</strong> " + n1.name +
       " alone faces <strong>€" + fmt(n1.cost_meur) + " million a year</strong> at full obligation (" +
       fmt(n1.ships) + " ships). " +
-      "The top 10 companies carry " + T.top10_share_pct + "% of the entire maritime ETS bill of €" +
-      fmt(T.cost_beur, 2) + " billion.";
+      "The top 10 companies carry " + T.top10_share_pct + "% of the maritime ETS bill of €" +
+      fmt(T.cost_beur, 2) + " billion at full obligation" +
+      (T.cost_2025_phase_in_beur ? " (€" + fmt(T.cost_2025_phase_in_beur, 2) + " billion at the 70% due for 2025)" : "") + ".";
 
     el("method-note").innerHTML = "<strong>Method.</strong> Verified ETS-scoped CO₂ per ship from " +
       "the EU MRV 2025 public dataset (" + D.meta.source + "), grouped by the ship's DoC company " +
       "and priced at €" + D.meta.eua_price + "/EUA (EEX auction clearing price, " + (D.meta.eua_price_date || "") + "). " + D.meta.phase_in +
       " <strong>Caveat:</strong> the DoC holder is the ISM manager, so large groups can appear " +
-      "split across subsidiaries (e.g. several CMA CGM entities rank separately); this ranking " +
-      "reflects responsibility as legally reported, not corporate consolidation. Generated " +
+      "split across subsidiaries (the three MSC entities in this table add up to about 8.5 Mt, and several " +
+      "CMA CGM entities rank separately); this ranking " +
+      "reflects responsibility as legally reported, not corporate consolidation. " +
+      (T.partial_reports_ets_mt ? "Partial reports, from ships that changed company during the year, are left out because they may overlap with full reports; they hold a further " + fmt(T.partial_reports_ets_mt, 1) + " Mt. " : "") +
+      "Generated " +
       D.meta.generated + ".";
 
     var top20 = D.top25.slice(0, 20);

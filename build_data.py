@@ -17,10 +17,24 @@ import pandas as pd
 EUA_PRICE = 83.92
 EUA_PRICE_DATE = "2026-12-03"
 
+import sys
 HERE = Path(__file__).resolve().parent
-MRV_XLSX = next((HERE.parent / "Brazil_Vessel_Call_Intelligence" / "europe").glob("*MRV*"))
+# EU MRV publication file: pass the path as the first argument, or keep the default below
+# (the copy in this author's folder; version 95, downloaded on 21 November 2026).
+MRV_VERSION = "version 95, downloaded 21 Nov 2026"
+MRV_XLSX = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[2] / "01_portos-emissoes" / "IMO" / "mrv_publicacoes" / "EU_MRV_publication_2025_v95.xlsx"
+try:
+    from python_calamine import CalamineWorkbook  # much faster than openpyxl for this file
+    def read(sheet):
+        r = CalamineWorkbook.from_path(str(MRV_XLSX)).get_sheet_by_name(sheet).to_python()
+        cols, seen = [], {}
+        for c in r[2]:
+            c = str(c); k = seen.get(c, 0); seen[c] = k + 1; cols.append(c if k == 0 else f"{c}.{k}")
+        return pd.DataFrame(r[3:], columns=cols)
+except ImportError:
+    def read(sheet): return pd.read_excel(MRV_XLSX, sheet_name=sheet, skiprows=2)
 
-df = pd.read_excel(MRV_XLSX, sheet_name="2025 Full ERs", skiprows=2)
+df = read("2025 Full ERs")
 df.columns = [str(c) for c in df.columns]
 ets_col = [c for c in df.columns if "2003/87/EC" in c and c.startswith("CO2")][0]
 
@@ -41,6 +55,10 @@ g = d.groupby("co_imo").agg(
 ).sort_values("ets_t", ascending=False)
 
 total = float(g["ets_t"].sum())
+# Partial emission reports (ships that changed company during the year) are left out of the ranking,
+# because they may overlap with full reports; their ETS-scoped CO2 is reported as a caveat.
+pdf = read("2025 Partial ERs"); pdf.columns = [str(c) for c in pdf.columns]
+partial = float(pd.to_numeric(pdf[[c for c in pdf.columns if "2003/87/EC" in c and c.startswith("CO2")][0]], errors="coerce").fillna(0).sum())
 
 top25 = [{
     "rank": i + 1,
@@ -53,8 +71,9 @@ top25 = [{
 
 payload = {
     "meta": {
-        "source": "EU MRV 2025 (EMSA/THETIS-MRV), full emission reports; "
+        "source": "EU MRV 2025 (EMSA/THETIS-MRV, " + MRV_VERSION + "), full emission reports; "
                   "companies = DoC holders (ISM managers) as reported",
+        "year": 2025,
         "eua_price": EUA_PRICE,
         "eua_price_date": EUA_PRICE_DATE,
         "eua_price_source": "EEX EU ETS primary-market auction clearing price, 3 Dec 2026 (EUR/t)",
@@ -67,6 +86,8 @@ payload = {
         "ships": int(d["ship_imo"].nunique()),
         "ets_mt": round(total / 1e6, 2),
         "cost_beur": round(total * EUA_PRICE / 1e9, 2),
+        "cost_2025_phase_in_beur": round(total * EUA_PRICE * 0.70 / 1e9, 2),
+        "partial_reports_ets_mt": round(partial / 1e6, 2),
         "top10_share_pct": round(float(g.head(10)["ets_t"].sum()) / total * 100, 1),
     },
     "top25": top25,

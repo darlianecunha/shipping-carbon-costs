@@ -1,19 +1,21 @@
 {
   "meta": {
-    "source": "EU MRV 2025 (EMSA/THETIS-MRV), full emission reports; companies = DoC holders (ISM managers) as reported",
+    "source": "EU MRV 2025 (EMSA/THETIS-MRV, version 95, downloaded 21 Nov 2026), full emission reports; companies = DoC holders (ISM managers) as reported",
+    "year": 2025,
     "eua_price": 83.92,
     "eua_price_date": "2026-12-03",
     "eua_price_source": "EEX EU ETS primary-market auction clearing price, 3 Dec 2026 (EUR/t)",
-    "year": 2025,
     "phase_in": "Surrender obligation: 40% for 2024, 70% for 2025, 100% from 2026. Costs shown at full (100%) obligation unless stated.",
-    "generated": "2026-11-03"
+    "generated": "2026-12-23"
   },
   "totals": {
-    "companies": 3495,
-    "ships": 13877,
-    "ets_mt": 87.28,
-    "cost_beur": 7.32,
-    "top10_share_pct": 21.3
+    "companies": 3633,
+    "ships": 14355,
+    "ets_mt": 88.73,
+    "cost_beur": 7.45,
+    "cost_2025_phase_in_beur": 5.21,
+    "partial_reports_ets_mt": 3.56,
+    "top10_share_pct": 21.0
   },
   "top25": [
     {
@@ -84,7 +86,7 @@
       "rank": 9,
       "name": "Seaspan Ship Management Ltd.",
       "ships": 78,
-      "ets_t": 858974.0,
+      "ets_t": 858855.0,
       "cost_meur": 72.1,
       "top_type": "Container ship"
     },
